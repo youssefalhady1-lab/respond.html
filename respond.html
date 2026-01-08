@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>8X Respond — Organized Team Conversations</title>
+    
+    <!-- Tailwind CSS (via CDN for instant styling) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Lucide Icons (via CDN) -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <!-- Custom Styles for Animations -->
+    <style>
+        .fade-in {
+            animation: fadeIn 0.3s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* Decorative blob animation */
+        @keyframes blob {
+            0% { transform: translate(0px, 0px) scale(1); }
+            33% { transform: translate(30px, -50px) scale(1.1); }
+            66% { transform: translate(-20px, 20px) scale(0.9); }
+            100% { transform: translate(0px, 0px) scale(1); }
+        }
+        .animate-blob {
+            animation: blob 7s infinite;
+        }
+        .animation-delay-2000 {
+            animation-delay: 2s;
+        }
+    </style>
+</head>
+<body class="font-sans text-slate-900 bg-white selection:bg-emerald-100 selection:text-emerald-900">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full bg-white/90 backdrop-blur-md z-50 border-b border-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-20 items-center">
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center cursor-pointer" onclick="navigateTo('home')">
+                    <span class="text-2xl font-bold text-slate-900 tracking-tight">
+                        8X <span class="text-emerald-600">Respond</span>
+                    </span>
+                </div>
+
+                <!-- Desktop Navigation -->
+                <div class="hidden md:flex space-x-8 items-center">
+                    <button onclick="navigateTo('home', 'features')" class="text-gray-600 hover:text-emerald-600 font-medium transition">Product</button>
+                    <button onclick="navigateTo('home', 'how-it-works')" class="text-gray-600 hover:text-emerald-600 font-medium transition">How it works</button>
+                    <button onclick="navigateTo('about')" id="nav-about" class="text-gray-600 hover:text-emerald-600 font-medium transition">About</button>
+                    <button onclick="navigateTo('home', 'contact')" class="text-gray-600 hover:text-emerald-600 font-medium transition">Contact</button>
+                </div>
+
+                <!-- Desktop Actions -->
+                <div class="hidden md:flex space-x-4 items-center">
+                    <button class="bg-emerald-600 text-white px-6 py-2.5 rounded-lg font-medium hover:bg-emerald-700 transition shadow-lg shadow-emerald-600/20">
+                        Request a Demo
+                    </button>
+                </div>
+
+                <!-- Mobile menu button -->
+                <div class="md:hidden flex items-center">
+                    <button onclick="toggleMobileMenu()" class="text-gray-600 hover:text-slate-900 p-2">
+                        <i data-lucide="menu" id="menu-icon"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-100 absolute w-full shadow-xl">
+            <div class="px-4 pt-2 pb-6 space-y-2">
+                <button onclick="navigateTo('home', 'features'); toggleMobileMenu()" class="block w-full text-left px-3 py-3 text-base font-medium text-gray-700 hover:bg-gray-50 rounded-md">Product</button>
+                <button onclick="navigateTo('home', 'how-it-works'); toggleMobileMenu()" class="block w-full text-left px-3 py-3 text-base font-medium text-gray-700 hover:bg-gray-50 rounded-md">How it works</button>
+                <button onclick="navigateTo('about'); toggleMobileMenu()" class="block w-full text-left px-3 py-3 text-base font-medium text-gray-700 hover:bg-gray-50 rounded-md">About</button>
+                <button onclick="navigateTo('home', 'contact'); toggleMobileMenu()" class="block w-full text-left px-3 py-3 text-base font-medium text-gray-700 hover:bg-gray-50 rounded-md">Contact</button>
+                <div class="pt-4 border-t border-gray-100 mt-2 space-y-3">
+                    <button class="block w-full text-center bg-emerald-600 text-white px-3 py-3 rounded-lg font-medium">Request a Demo</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main>
+        <!-- HOME PAGE VIEW -->
+        <div id="home-view">
+            
+            <!-- Hero Section -->
+            <section class="pt-32 pb-20 bg-gradient-to-b from-slate-50 to-white">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                    <h1 class="text-4xl md:text-6xl font-extrabold text-slate-900 tracking-tight mb-6 leading-tight">
+                        Every conversation.<br />
+                        <span class="text-emerald-600">Routed. Assigned. Handled.</span>
+                    </h1>
+                    <p class="mt-4 max-w-2xl mx-auto text-xl text-gray-600 mb-10 leading-relaxed">
+                        8X Respond helps teams manage business conversations by automatically routing each chat to the right team and the available agent.
+                    </p>
+                    <div class="flex flex-col sm:flex-row justify-center gap-4">
+                        <button class="bg-emerald-600 text-white px-8 py-4 rounded-xl font-bold text-lg hover:bg-emerald-700 transition shadow-xl shadow-emerald-600/20 transform hover:-translate-y-0.5">
+                            Request a Demo
+                        </button>
+                        <button onclick="navigateTo('home', 'features')" class="flex items-center justify-center px-8 py-4 rounded-xl font-medium text-slate-700 bg-white border border-gray-200 hover:bg-gray-50 transition group">
+                            Learn More 
+                            <i data-lucide="arrow-right" class="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform"></i>
+                        </button>
+                    </div>
+                    
+                    <!-- Abstract Dashboard Visual -->
+                    <div class="mt-16 relative mx-auto max-w-5xl">
+                        <div class="aspect-[16/9] bg-slate-900 rounded-2xl shadow-2xl border border-slate-800 overflow-hidden flex items-center justify-center relative z-10">
+                            <div class="text-center p-8">
+                                <i data-lucide="layout-dashboard" class="w-16 h-16 text-emerald-500 mx-auto mb-4 opacity-80"></i>
+                                <p class="text-slate-400 text-lg">Centralized Dashboard Preview</p>
+                            </div>
+                        </div>
+                        <!-- Decorative blurs -->
+                        <div class="absolute top-0 -left-4 w-72 h-72 bg-emerald-500 rounded-full mix-blend-multiply filter blur-3xl opacity-10 animate-blob"></div>
+                        <div class="absolute bottom-0 -right-4 w-72 h-72 bg-blue-500 rounded-full mix-blend-multiply filter blur-3xl opacity-10 animate-blob animation-delay-2000"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Features Section -->
+            <section id="features" class="py-24 bg-white">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="text-center mb-16">
+                        <p class="mt-2 text-3xl leading-8 font-extrabold tracking-tight text-slate-900 sm:text-4xl">
+                            How 8X Respond organizes conversations
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8" id="features-grid">
+                        <!-- Features will be injected via JS or written below manually. Writing manually for "Native" feel -->
+                        
+                        <!-- Feature 1 -->
+                        <div class="relative group bg-white p-6 rounded-2xl border border-gray-100 shadow-sm hover:shadow-xl hover:border-emerald-100 transition-all duration-300">
+                            <div class="bg-emerald-600 rounded-xl w-12 h-12 flex items-center justify-center shadow-lg shadow-emerald-600/20 group-hover:scale-110 transition-transform duration-300 mb-6">
+                                <i data-lucide="smartphone" class="text-white w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-bold text-slate-900 mb-3">One WhatsApp Number</h3>
+                                <p class="text-gray-600 leading-relaxed text-sm">Handle all customer and sales conversations using one official WhatsApp Business number, even with multiple teams.</p>
+                            </div>
+                        </div>
+
+                        <!-- Feature 2 -->
+                        <div class="relative group bg-white p-6 rounded-2xl border border-gray-100 shadow-sm hover:shadow-xl hover:border-emerald-100 transition-all duration-300">
+                            <div class="bg-emerald-600 rounded-xl w-12 h-12 flex items-center justify-center shadow-lg shadow-emerald-600/20 group-hover:scale-110 transition-transform duration-300 mb-6">
+                                <i data-lucide="message-square" class="text-white w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-bold text-slate-900 mb-3">Auto Replies</h3>
+                                <p class="text-gray-600 leading-relaxed text-sm">Send automatic replies with a simple menu that guides customers from the first message and speeds up response time.</p>
+                            </div>
+                        </div>
+
+                        <!-- Feature 3 -->
+                        <div class="relative group bg-white p-6 rounded-2xl border border-gray-100 shadow-sm hover:shadow-xl hover:border-emerald-100 transition-all duration-300">
+                            <div class="bg-emerald-600 rounded-xl w-12 h-12 flex items-center justify-center shadow-lg shadow-emerald-600/20 group-hover:scale-110 transition-transform duration-300 mb-6">
+                                <i data-lucide="users" class="text-white w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-bold text-slate-900 mb-3">Teams & Departments</h3>
+                                <p class="text-gray-600 leading-relaxed text-sm">Organize agents into teams and departments to handle different types of conversations clearly.</p>
+                            </div>
+                        </div>
+
+                        <!-- Feature 4 -->
+                        <div class="relative group bg-white p-6 rounded-2xl border border-gray-100 shadow-sm hover:shadow-xl hover:border-emerald-100 transition-all duration-300">
+                            <div class="bg-emerald-600 rounded-xl w-12 h-12 flex items-center justify-center shadow-lg shadow-emerald-600/20 group-hover:scale-110 transition-transform duration-300 mb-6">
+                                <i data-lucide="git-branch" class="text-white w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-bold text-slate-900 mb-3">Smart Routing</h3>
+                                <p class="text-gray-600 leading-relaxed text-sm">Automatically route conversations to the right teams based on departments and agent availability — no manual assignment.</p>
+                            </div>
+                        </div>
+
+                        <!-- Feature 5 -->
+                        <div class="relative group bg-white p-6 rounded-2xl border border-gray-100 shadow-sm hover:shadow-xl hover:border-emerald-100 transition-all duration-300">
+                            <div class="bg-emerald-600 rounded-xl w-12 h-12 flex items-center justify-center shadow-lg shadow-emerald-600/20 group-hover:scale-110 transition-transform duration-300 mb-6">
+                                <i data-lucide="check-circle" class="text-white w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-bold text-slate-900 mb-3">Clear Ownership</h3>
+                                <p class="text-gray-600 leading-relaxed text-sm">Every conversation is clearly assigned, so everyone knows who is handling what.</p>
+                            </div>
+                        </div>
+
+                        <!-- Feature 6 -->
+                        <div class="relative group bg-white p-6 rounded-2xl border border-gray-100 shadow-sm hover:shadow-xl hover:border-emerald-100 transition-all duration-300">
+                            <div class="bg-emerald-600 rounded-xl w-12 h-12 flex items-center justify-center shadow-lg shadow-emerald-600/20 group-hover:scale-110 transition-transform duration-300 mb-6">
+                                <i data-lucide="layout-dashboard" class="text-white w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-bold text-slate-900 mb-3">One Centralized Dashboard</h3>
+                                <p class="text-gray-600 leading-relaxed text-sm">Manage all conversations and teams from a single web dashboard with full visibility and control.</p>
+                            </div>
+                        </div>
+
+                        <!-- Feature 7 -->
+                        <div class="relative group bg-white p-6 rounded-2xl border border-gray-100 shadow-sm hover:shadow-xl hover:border-emerald-100 transition-all duration-300">
+                            <div class="bg-emerald-600 rounded-xl w-12 h-12 flex items-center justify-center shadow-lg shadow-emerald-600/20 group-hover:scale-110 transition-transform duration-300 mb-6">
+                                <i data-lucide="zap" class="text-white w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-bold text-slate-900 mb-3">Easy to Use</h3>
+                                <p class="text-gray-600 leading-relaxed text-sm">A simple and intuitive interface that teams can start using quickly, without training or technical complexity.</p>
+                            </div>
+                        </div>
+
+                         <!-- Feature 8 -->
+                         <div class="relative group bg-white p-6 rounded-2xl border border-gray-100 shadow-sm hover:shadow-xl hover:border-emerald-100 transition-all duration-300">
+                            <div class="bg-emerald-600 rounded-xl w-12 h-12 flex items-center justify-center shadow-lg shadow-emerald-600/20 group-hover:scale-110 transition-transform duration-300 mb-6">
+                                <i data-lucide="languages" class="text-white w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-bold text-slate-900 mb-3">Arabic & English Interface</h3>
+                                <p class="text-gray-600 leading-relaxed text-sm">Work comfortably in Arabic or English so every team member can use the system with ease.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- CTA Bridge -->
+            <section class="bg-slate-50 py-16 border-y border-gray-100">
+                <div class="max-w-4xl mx-auto px-4 text-center">
+                    <p class="text-xl text-slate-600 mb-6 font-medium">See how 8X Respond organizes conversations across teams.</p>
+                    <button onclick="navigateTo('home', 'how-it-works')" class="inline-flex items-center text-emerald-600 font-bold text-lg hover:text-emerald-700 transition">
+                        See how it works <i data-lucide="arrow-right" class="ml-2 w-5 h-5"></i>
+                    </button>
+                </div>
+            </section>
+
+            <!-- Smart Automation -->
+            <section class="py-20 bg-slate-900 text-white relative overflow-hidden">
+                <!-- Background decorations -->
+                <div class="absolute top-0 right-0 -mr-20 -mt-20 w-80 h-80 bg-emerald-600 rounded-full mix-blend-overlay filter blur-3xl opacity-20"></div>
+                <div class="absolute bottom-0 left-0 -ml-20 -mb-20 w-80 h-80 bg-blue-600 rounded-full mix-blend-overlay filter blur-3xl opacity-20"></div>
+
+                <div class="max-w-4xl mx-auto px-4 text-center relative z-10">
+                    <div class="inline-flex items-center justify-center p-3 bg-white/10 rounded-2xl mb-6 backdrop-blur-sm">
+                        <i data-lucide="workflow" class="text-emerald-400 w-8 h-8"></i>
+                    </div>
+                    <h2 class="text-3xl md:text-4xl font-extrabold mb-4 tracking-tight">Smart Automation Builder</h2>
+                    <p class="text-xl text-slate-300 max-w-2xl mx-auto leading-relaxed">
+                        Create custom automation rules that control how conversations are routed and assigned — matching how your team actually works.
+                    </p>
+                </div>
+            </section>
+
+            <!-- How It Works -->
+            <section id="how-it-works" class="py-24 bg-white overflow-hidden">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="text-center mb-16">
+                        <h2 class="text-3xl font-extrabold text-slate-900 sm:text-4xl">How it works</h2>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 relative">
+                        <!-- Connecting line for desktop -->
+                        <div class="hidden lg:block absolute top-12 left-0 w-full h-0.5 bg-gray-100 -z-10 transform scale-x-90"></div>
+
+                        <!-- Step 1 -->
+                        <div class="bg-white p-6 rounded-2xl border border-gray-100 text-center relative hover:-translate-y-1 transition duration-300 h-full">
+                            <div class="w-12 h-12 bg-slate-900 text-white rounded-full flex items-center justify-center text-lg font-bold mx-auto mb-6 shadow-lg ring-4 ring-white">1</div>
+                            <h3 class="text-lg font-bold text-slate-900 mb-3">Customer sends a message</h3>
+                            <p class="text-gray-600 text-sm leading-relaxed">A customer sends a message to your official WhatsApp Business number, with no change to their experience.</p>
+                        </div>
+                        
+                        <!-- Step 2 -->
+                        <div class="bg-white p-6 rounded-2xl border border-gray-100 text-center relative hover:-translate-y-1 transition duration-300 h-full">
+                            <div class="w-12 h-12 bg-slate-900 text-white rounded-full flex items-center justify-center text-lg font-bold mx-auto mb-6 shadow-lg ring-4 ring-white">2</div>
+                            <h3 class="text-lg font-bold text-slate-900 mb-3">Automatic reply is sent</h3>
+                            <p class="text-gray-600 text-sm leading-relaxed">The customer instantly receives an automatic reply with a simple menu to select what they need.</p>
+                        </div>
+
+                        <!-- Step 3 -->
+                        <div class="bg-white p-6 rounded-2xl border border-gray-100 text-center relative hover:-translate-y-1 transition duration-300 h-full">
+                            <div class="w-12 h-12 bg-slate-900 text-white rounded-full flex items-center justify-center text-lg font-bold mx-auto mb-6 shadow-lg ring-4 ring-white">3</div>
+                            <h3 class="text-lg font-bold text-slate-900 mb-3">Conversation is routed</h3>
+                            <p class="text-gray-600 text-sm leading-relaxed">Based on the customer's selection, the conversation is automatically routed to the right team and available agent.</p>
+                        </div>
+
+                        <!-- Step 4 -->
+                        <div class="bg-white p-6 rounded-2xl border border-gray-100 text-center relative hover:-translate-y-1 transition duration-300 h-full">
+                            <div class="w-12 h-12 bg-slate-900 text-white rounded-full flex items-center justify-center text-lg font-bold mx-auto mb-6 shadow-lg ring-4 ring-white">4</div>
+                            <h3 class="text-lg font-bold text-slate-900 mb-3">Agent responds</h3>
+                            <p class="text-gray-600 text-sm leading-relaxed">An available agent replies from the web dashboard and continues the conversation until it's resolved.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- FAQ Section -->
+            <section class="py-24 bg-slate-50">
+                <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <h2 class="text-3xl font-extrabold text-slate-900 text-center mb-12">Common questions</h2>
+                    <div class="space-y-4" id="faq-container">
+                        <!-- FAQs will be interactive via JS -->
+                        
+                        <!-- FAQ 1 -->
+                        <div class="bg-white rounded-lg shadow-sm border border-gray-100 overflow-hidden">
+                            <button onclick="toggleFaq(0)" class="w-full flex justify-between items-center p-6 text-left focus:outline-none">
+                                <span class="font-semibold text-slate-900">Is 8X Respond only for customer support?</span>
+                                <i data-lucide="chevron-down" id="faq-icon-0" class="text-gray-400"></i>
+                            </button>
+                            <div id="faq-content-0" class="hidden px-6 pb-6 text-gray-600 fade-in">
+                                No. It can be used by both customer support and sales teams.
+                            </div>
+                        </div>
+
+                        <!-- FAQ 2 -->
+                        <div class="bg-white rounded-lg shadow-sm border border-gray-100 overflow-hidden">
+                            <button onclick="toggleFaq(1)" class="w-full flex justify-between items-center p-6 text-left focus:outline-none">
+                                <span class="font-semibold text-slate-900">Do customers need to install anything?</span>
+                                <i data-lucide="chevron-down" id="faq-icon-1" class="text-gray-400"></i>
+                            </button>
+                            <div id="faq-content-1" class="hidden px-6 pb-6 text-gray-600 fade-in">
+                                No. Customers continue chatting through WhatsApp as usual.
+                            </div>
+                        </div>
+
+                        <!-- FAQ 3 -->
+                        <div class="bg-white rounded-lg shadow-sm border border-gray-100 overflow-hidden">
+                            <button onclick="toggleFaq(2)" class="w-full flex justify-between items-center p-6 text-left focus:outline-none">
+                                <span class="font-semibold text-slate-900">Is the system difficult to set up?</span>
+                                <i data-lucide="chevron-down" id="faq-icon-2" class="text-gray-400"></i>
+                            </button>
+                            <div id="faq-content-2" class="hidden px-6 pb-6 text-gray-600 fade-in">
+                                No. It’s designed to be easy to use with simple setup.
+                            </div>
+                        </div>
+
+                        <!-- FAQ 4 -->
+                        <div class="bg-white rounded-lg shadow-sm border border-gray-100 overflow-hidden">
+                            <button onclick="toggleFaq(3)" class="w-full flex justify-between items-center p-6 text-left focus:outline-none">
+                                <span class="font-semibold text-slate-900">What kind of support do we get?</span>
+                                <i data-lucide="chevron-down" id="faq-icon-3" class="text-gray-400"></i>
+                            </button>
+                            <div id="faq-content-3" class="hidden px-6 pb-6 text-gray-600 fade-in">
+                                Local support from a real team that understands how your business works.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Contact Section -->
+            <section id="contact" class="py-24 bg-white text-center">
+                <div class="max-w-4xl mx-auto px-4">
+                    <h2 class="text-3xl md:text-4xl font-extrabold text-slate-900 mb-6">Still have questions?</h2>
+                    <p class="text-xl text-gray-600 mb-10">Talk to our team and see if 8X Respond fits your workflow.</p>
+                    <div class="flex justify-center mb-8">
+                        <button class="bg-emerald-600 text-white px-8 py-4 rounded-xl font-bold text-lg hover:bg-emerald-700 transition shadow-lg shadow-emerald-600/20">
+                            Request a Demo
+                        </button>
+                    </div>
+                    <p class="text-sm text-gray-400 font-medium flex items-center justify-center gap-2">
+                        <i data-lucide="check-circle" class="text-emerald-500 w-4 h-4"></i>
+                        Easy setup. Local support. Real people when you need help.
+                    </p>
+                </div>
+            </section>
+        </div>
+        <!-- END HOME VIEW -->
+
+        <!-- ABOUT PAGE VIEW (Hidden by default) -->
+        <div id="about-view" class="hidden">
+            <div class="pt-32 pb-24 bg-white min-h-screen">
+                <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                    <div class="inline-flex items-center justify-center p-4 bg-emerald-50 rounded-full mb-8">
+                        <i data-lucide="info" class="text-emerald-600 w-8 h-8"></i>
+                    </div>
+                    
+                    <h1 class="text-4xl md:text-5xl font-extrabold text-slate-900 mb-4 tracking-tight">
+                        About 8X Respond
+                    </h1>
+                    <p class="text-xl text-emerald-600 font-medium mb-12">
+                        Built for structured team conversations
+                    </p>
+                    
+                    <div class="prose prose-lg mx-auto text-gray-600 leading-relaxed text-left space-y-6">
+                        <p>
+                            8X Respond is a conversation management system that helps teams handle business chats in a clear, organized way.
+                        </p>
+                        <p>
+                            It enables companies to route conversations automatically, assign them to the right teams, and maintain full visibility as operations grow.
+                        </p>
+                        <p>
+                            8X Respond is developed by 8WORX, a technology company focused on building practical digital systems for businesses in Egypt and the Middle East.
+                        </p>
+                    </div>
+
+                    <div class="mt-16 pt-10 border-t border-gray-100">
+                        <p class="text-2xl font-bold text-slate-900">
+                            Clear conversations. Organized teams. Full control.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- END ABOUT VIEW -->
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-slate-300 py-12 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+                <div class="col-span-1 md:col-span-1">
+                    <span class="text-2xl font-bold text-white tracking-tight">
+                        8X <span class="text-emerald-500">Respond</span>
+                    </span>
+                </div>
+                <div class="col-span-1 md:col-span-3 flex flex-wrap gap-8 md:justify-end">
+                    <button onclick="navigateTo('home', 'features')" class="hover:text-white transition">Product</button>
+                    <button onclick="navigateTo('home', 'how-it-works')" class="hover:text-white transition">How it works</button>
+                    <button onclick="navigateTo('about')" class="hover:text-white transition">About</button>
+                    <button onclick="navigateTo('home', 'contact')" class="hover:text-white transition">Contact</button>
+                    <a href="#" class="hover:text-white transition">Privacy Policy</a>
+                    <a href="#" class="hover:text-white transition">Terms & Conditions</a>
+                </div>
+            </div>
+            <div class="border-t border-slate-800 pt-8 flex flex-col md:flex-row justify-between items-center text-sm text-slate-500">
+                <p>&copy; <script>document.write(new Date().getFullYear())</script> 8X Respond. All rights reserved.</p>
+                <p class="mt-2 md:mt-0">Built by <span class="font-semibold text-white">8WORX</span></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript Logic -->
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Navigation Logic
+        function navigateTo(page, sectionId = null) {
+            const homeView = document.getElementById('home-view');
+            const aboutView = document.getElementById('about-view');
+            const navAbout = document.getElementById('nav-about');
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            if (page === 'home') {
+                homeView.classList.remove('hidden');
+                aboutView.classList.add('hidden');
+                navAbout.classList.remove('text-emerald-600');
+                
+                if (sectionId) {
+                    setTimeout(() => {
+                        const element = document.getElementById(sectionId);
+                        if (element) element.scrollIntoView({ behavior: 'smooth' });
+                    }, 100);
+                }
+            } else if (page === 'about') {
+                homeView.classList.add('hidden');
+                aboutView.classList.remove('hidden');
+                navAbout.classList.add('text-emerald-600');
+            }
+        }
+
+        // Mobile Menu Logic
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const icon = document.getElementById('menu-icon');
+            
+            if (menu.classList.contains('hidden')) {
+                menu.classList.remove('hidden');
+                // Change icon to X (Not easy with pure Lucide script replacement, so we'll just toggle visibility)
+            } else {
+                menu.classList.add('hidden');
+            }
+        }
+
+        // FAQ Logic
+        function toggleFaq(index) {
+            const content = document.getElementById(`faq-content-${index}`);
+            const icon = document.getElementById(`faq-icon-${index}`);
+            
+            if (content.classList.contains('hidden')) {
+                // Close all others first (optional)
+                document.querySelectorAll('[id^="faq-content-"]').forEach(el => el.classList.add('hidden'));
+                document.querySelectorAll('[id^="faq-icon-"]').forEach(el => {
+                    el.classList.remove('text-emerald-600'); 
+                    el.classList.add('text-gray-400');
+                    el.setAttribute('data-lucide', 'chevron-down'); // Reset icon
+                });
+
+                // Open clicked
+                content.classList.remove('hidden');
+                icon.classList.remove('text-gray-400');
+                icon.classList.add('text-emerald-600');
+                // Ideally replace icon with Up arrow, but rotation via CSS is easier
+                icon.style.transform = 'rotate(180deg)';
+                icon.style.transition = 'transform 0.2s';
+            } else {
+                content.classList.add('hidden');
+                icon.style.transform = 'rotate(0deg)';
+            }
+            // Re-render icons if we swapped data-lucide attributes (not doing here for simplicity, just rotation)
+        }
+    </script>
+</body>
+</html>
